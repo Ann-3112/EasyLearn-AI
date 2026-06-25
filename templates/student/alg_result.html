@@ -1,0 +1,88 @@
+{% extends 'student/index.html' %}
+{% block body  %}
+
+
+<form id="form1" name="form1" method="post" action="/tutor_alg_post">
+
+<audio controls>
+  <source src="{{ audio }}" type="audio/mpeg">
+</audio>
+    <h3> Keyword extracted using yake</h3>
+<br>
+    <table class="table table-bordered">
+    <tr>
+        <th>Slno</th>
+        <th>Ngram</th>
+        <th>Prob</th>
+    </tr>
+
+    {% for u in data %}
+        <tr>
+            <td width="50px">{{ forloop.counter }}</td>
+            <td>{{ u.0 }}</td>
+            <td>{{ u.1 }}</td>
+        </tr>
+    {% endfor %}
+</table><br><br>
+
+
+ <h3> Wiki  extracted content</h3>
+<br>
+    <table class="table table-bordered">
+    <tr>
+        <th>Slno</th>
+        <th>Extracted Contents</th>
+    </tr>
+
+    {% for u in wikicontent %}
+        <tr>
+            <td width="50px">{{ forloop.counter }}</td>
+            <td>{{ u }}</td>
+
+        </tr>
+    {% endfor %}
+</table><br><br>
+
+<h3> Generated questions using Pipeline</h3>
+<br>
+    <table class="table table-bordered">
+    <tr>
+        <th>Slno</th>
+        <th>Question</th>
+        <th>Answer</th>
+    </tr>
+
+    {% for u in qa %}
+        <tr>
+            <td width="50px">{{ forloop.counter }}</td>
+            <td>{{ u.question }}</td>
+            <td>{{ u.answer }}</td>
+
+        </tr>
+    {% endfor %}
+</table><br><br>
+
+
+
+<h3> Summerization using Bert</h3>
+<br>
+    <table class="table table-bordered">
+    <tr>
+        <th>Slno</th>
+        <th>Summary</th>
+
+    </tr>
+
+    {% for u in sm %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ u.summary_text }}</td>
+
+
+        </tr>
+    {% endfor %}
+</table>
+
+</form>
+
+{% endblock %}

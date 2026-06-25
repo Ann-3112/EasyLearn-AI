@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+
+  <table  border="1">
+    <tr>
+      <th scope="row">TYPE</th>
+      <td><select name="select" id="select">
+          <option value="tutor">Tutor</option>
+          <option value="student">Student</option>
+      </select></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><input type="submit" name="button" id="button" value="search" /></th>
+    </tr>
+  </table>
+  <table border="1">
+
+    <tr>
+      <th scope="col">sl.no</th>
+      <th scope="col">date</th>
+      <th scope="col">complaint</th>
+      <th scope="col">reply</th>
+      <th scope="col"></th>
+    </tr>
+      {% for i in data %}
+    <tr>
+    <td>{{ forloop.counter }}</td>
+        <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.complaint }}</td>
+      <td>&nbsp;{{ i.reply }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+
+</body>
+</html>

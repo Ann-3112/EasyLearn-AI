@@ -1,0 +1,23 @@
+{% extends 'student/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="">
+  <table class="table table-striped" border="1">
+    <tr>
+      <th scope="col">Sl.no</th>
+      <th scope="col">Title</th>
+      <th scope="col">Subject</th>
+      <th scope="col">File</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.title }}&nbsp;</td>
+        <td>{{ i.SUB_LIST.SUBJECT.subject }}&nbsp;</td>
+        <td><a href="{{ i.file }}" class="btn btn-success" target="_blank"><i class="fa bi-file-arrow-down-fill"></i> view</a> &nbsp;</td>
+    </tr>
+    {% endfor %}
+  </table>
+</form>
+{% endblock %}
+{#</body>#}
+{#</html>#}

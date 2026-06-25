@@ -1,0 +1,20 @@
+{% extends 'student/index.html' %}
+{% block body %}
+
+<form id="form1" name="form1" method="post" action="">
+</form>
+  <table class="table table-striped" border="1">
+  <tr>
+    <th scope="col"><h6>Sl.No</h6></th>
+      <th scope="col"><h6>Subject Name</h6></th>
+    <th scope="col">&nbsp;</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.subject }}</td>
+      <td><a href="/stud_view_tutor/{{ i.id }}">view tutor</a> </td>
+  </tr>
+    {% endfor %}
+</table>
+{% endblock %}

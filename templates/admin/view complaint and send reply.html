@@ -1,0 +1,52 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="/admin_view_complaint_and_send_reply_post#section_3">
+    {% csrf_token %}
+  <table>
+    <tr>
+      <th scope="row"><B>TYPE</B></th>
+      <td><select class="form-control" name="select" id="select">
+          <option value="tutor">Tutor</option>
+          <option value="student">Student</option>
+      </select></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><div align="center"><input type="submit" name="button" class="btn btn-light py-2 px-3" id="button" value="search" /></th>
+    </tr>
+  </table >
+<br/>
+  <table class="table text-white">
+
+    <tr>
+      <th scope="col"><h6>Sl.NO</h6></th>
+      <th scope="col"><h6>NAME</h6></th>
+      <th scope="col"><h6>DATE</h6></th>
+      <th scope="col"><h6>COMPLAINT</h6></th>
+      <th scope="col"><h6>REPLY</h6></th>
+      <th scope="col"><h6>TYPE</h6></th>
+      <th scope="col"></th>
+    </tr>
+      {% for i in data %}
+    <tr>
+    <td>{{ forloop.counter }}</td>
+      <td>{{ i.name }}</td>
+        <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.complaint }}</td>
+      <td>&nbsp;{{ i.reply }}</td>
+      <td>{{ i.type }}</td>
+      <td colspan="2"><a href="/admin_send_reply/{{ i.cid }}" class="btn btn-light py-2 px-3"">send reply</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

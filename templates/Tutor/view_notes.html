@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body><form action="" method="get">
+  <table border="1">
+    <tr>
+      <th scope="col">Sl.no</th>
+      <th scope="col">Date</th>
+      <th scope="col">Title</th>
+      <th scope="col">File</th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.title }}&nbsp;</td>
+      <td><a href="{{ i.file }}">view</a> </td>
+      <td><a href="/delete_notes/{{ i.id }}">delete</a></td>
+    </tr>
+      {%  endfor %}
+  </table>
+</form>
+</body>
+</html>

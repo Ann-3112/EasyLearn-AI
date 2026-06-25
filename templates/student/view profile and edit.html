@@ -1,0 +1,35 @@
+
+{% extends 'student/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/stud_view_profile_and_edit_post">
+    {% csrf_token %}
+    <table class="table table-striped" border="1">
+    <tr>
+      <th width="77" scope="row">Name</th>
+      <td width="216"><input type="text" name="textfield" id="textfield" value="{{ data.name }}"/></td>
+    </tr>
+    <tr>
+      <th scope="row">Gender</th>
+      <td><input type="radio" name="radio" id="radio" value="M" {% if data.gender == "M" %} checked {% endif %}/>
+      Male  <br />   
+        <input type="radio" name="radio" id="radio2" value="F" {% if data.gender == "F" %} checked{%  endif %}/>
+      Female<br />
+      <input type="radio" name="radio" id="radio3" value="O" {% if data.gender == "O" %} checked {% endif %}/>
+      Others</td>
+    </tr>
+    <tr>
+      <th scope="row">Phone</th>
+      <td><input type="text" name="textfield2" id="textfield2" value="{{ data.phone }}"/></td>
+    </tr>
+    <tr>
+      <th scope="row">E-mail</th>
+      <td><input type="text" name="textfield3" id="textfield3" value="{{ data.email }}" /></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><input type="submit" name="button" id="button" value="Update" /></th>
+    </tr>
+  </table>
+</form>
+{% endblock %}
+{#</body>#}
+{#</html>#}

@@ -1,0 +1,29 @@
+{% extends 'student/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="">
+  <table class="table table-striped" border="1">>
+    <tr>
+      <th width="60" scope="col">Sl.No</th>
+      <th width="60" scope="col">Name</th>
+      <th width="69" scope="col">E-mail</th>
+      <th width="62" scope="col">phone</th>
+      <th width="62" scope="col"></th>
+      <th width="62" scope="col"></th>
+{#      <th width="123" scope="col">Experience</th>#}
+{#      <th width="123" scope="col">Qualification</th>#}
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}&nbsp;</td>
+      <td>{{ i.TUTOR.name }}</td>
+      <td>{{ i.TUTOR.email }}</td>
+      <td>{{ i.TUTOR.phone }}</td>
+{#      <td>{{ i.TUTOR.experience }}</td>#}
+{#      <td>{{ i.TUTOR.qualification }}</td>#}
+    <td><a href="/stud_select_subject/{{ i.id }}">select</a> </td>
+    <td><a href="/stud_view_rating/{{ i.TUTOR.id }}">view rating </a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+{% endblock %}

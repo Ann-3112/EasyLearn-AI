@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f7fb 0%, #e8f1ff 100%); color: #1f2937; }
+        .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .card { width: 100%; max-width: 520px; background: #ffffff; border-radius: 24px; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12); overflow: hidden; }
+        .card-header { background: #0d6efd; color: #ffffff; padding: 32px 28px; text-align: center; }
+        .card-header h1 { margin: 0; font-size: 28px; letter-spacing: -0.04em; }
+        .card-header p { margin: 12px 0 0; color: rgba(255,255,255,0.88); font-size: 15px; }
+        .card-body { padding: 32px 28px; }
+        .field { margin-bottom: 20px; }
+        .field label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: #334155; }
+        .field input[type="text"], .field input[type="email"], .field input[type="password"] { width: 100%; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 15px; background: #f8fafc; }
+        .field input:focus { outline: none; border-color: #0d6efd; box-shadow: 0 0 0 4px rgba(13,110,253,0.12); }
+        .radio-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .radio-option { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; cursor: pointer; }
+        .radio-option input { accent-color: #0d6efd; }
+        .submit-row { margin-top: 8px; }
+        .submit-btn { width: 100%; padding: 14px 18px; border: none; border-radius: 12px; background: #0d6efd; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+        .submit-btn:hover { background: #0b5ed7; transform: translateY(-1px); }
+        .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: #475569; }
+        .footer-note a { color: #0d6efd; text-decoration: none; font-weight: 600; }
+        .footer-note a:hover { text-decoration: underline; }
+        @media (max-width: 560px) {
+            .card { border-radius: 20px; }
+            .card-header, .card-body { padding: 24px; }
+            .radio-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <div class="card-header">
+            <h1>Student Registration</h1>
+            <p>Create your student account and start learning today.</p>
+        </div>
+        <div class="card-body">
+            <form id="form1" name="form1" method="post" action="/stud_registration_post">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="textfield">Full Name</label>
+                    <input type="text" name="textfield" id="textfield" placeholder="Enter your full name" required />
+                </div>
+                <div class="field">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="radio" value="M" required /> Male</label>
+                        <label class="radio-option"><input type="radio" name="radio" value="F" /> Female</label>
+                        <label class="radio-option"><input type="radio" name="radio" value="O" /> Others</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="textfield2">Phone</label>
+                    <input type="text" name="textfield2" id="textfield2" placeholder="Your phone number" required />
+                </div>
+                <div class="field">
+                    <label for="textfield4">Email Address</label>
+                    <input type="email" name="textfield4" id="textfield4" placeholder="name@example.com" required />
+                </div>
+                <div class="field">
+                    <label for="textfield3">Password</label>
+                    <input type="password" name="textfield3" id="textfield3" placeholder="Choose a secure password" required />
+                </div>
+                <div class="submit-row">
+                    <input type="submit" class="submit-btn" name="button" id="button" value="Create Account" />
+                </div>
+            </form>
+            <div class="footer-note">
+                Already registered? <a href="/">Sign in here</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

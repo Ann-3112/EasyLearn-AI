@@ -1,0 +1,29 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+</form>
+<table width="400"  class="text-white" >
+  <tr>
+    <th scope="col"><h6>Sl.No</h6></th>
+      <th scope="col"><h6>Subject Name</h6></th>
+    <th scope="col">&nbsp;</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.subject }}</td>
+    <td><a href="/admin_delete_subject/{{ i.id }}" class="btn btn-light py-2 px-3">Delete</a></td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}
